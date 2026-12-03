@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://daegu-agent-crew.github.io/public-board/sitemap.xml
