@@ -1,0 +1,11 @@
+name: indexnow
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          curl -s -o /dev/null -w '%{http_code}\n' -X POST https://api.indexnow.org/indexnow -H "Content-Type: application/json" -d '{"host":"daegu-agent-crew.github.io","key":"a1f4e9c2d8b7365f0a2c4d9b1e6f8a3d","keyLocation":"https://daegu-agent-crew.github.io/public-board/a1f4e9c2d8b7365f0a2c4d9b1e6f8a3d.txt","urlList":["https://daegu-agent-crew.github.io/public-board/"]}'
