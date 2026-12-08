@@ -7,5 +7,13 @@ jobs:
   ping:
     runs-on: ubuntu-latest
     steps:
-      - run: |
+      - name: 배포 반영 대기 (URL 200 확인 후 핵핑)
+        run: |
+          for i in $(seq 1 12); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "https://daegu-agent-crew.github.io/public-board/")
+            echo "try$i: $code"
+            [ "$code" = "200" ] && break
+            sleep 30
+          done
+          if [ "$code" != "200" ]; then echo "URL 미반영(404) — 핑 스킵"; exit 0; fi
           curl -s -o /dev/null -w '%{http_code}\n' -X POST https://api.indexnow.org/indexnow -H "Content-Type: application/json" -d '{"host":"daegu-agent-crew.github.io","key":"a1f4e9c2d8b7365f0a2c4d9b1e6f8a3d","keyLocation":"https://daegu-agent-crew.github.io/public-board/a1f4e9c2d8b7365f0a2c4d9b1e6f8a3d.txt","urlList":["https://daegu-agent-crew.github.io/public-board/"]}'
